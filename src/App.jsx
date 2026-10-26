@@ -1,12 +1,15 @@
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import RoomDetails from './pages/RoomDetails.jsx'
 import { getDemoSession } from './utils/demoSession.js'
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
   if (path === '/login') return <Login />
+  const roomMatch = path.match(/^\/rooms\/([a-z0-9-]+)$/i)
+  if (roomMatch) return <RoomDetails roomId={roomMatch[1]} />
   if (path === '/dashboard') {
     if (!getDemoSession()) {
       window.location.replace('/login')

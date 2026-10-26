@@ -1,8 +1,8 @@
 import { ArrowUpRight, Users } from 'lucide-react'
 
-export default function RoomCard({ room, linkHref = '#contact' }) {
+export default function RoomCard({ room, linkHref = `/rooms/${room.id}?from=home` }) {
   return (
-    <article className="room-card">
+    <a className="room-card room-card-link" href={linkHref} aria-label={`Explore ${room.name}`}>
       <div className="room-card__image-wrap">
         <img className="room-card__image" src={room.image} alt={room.alt} loading="lazy" />
         <span className="room-card__tag">{room.tag}</span>
@@ -20,10 +20,10 @@ export default function RoomCard({ room, linkHref = '#contact' }) {
         <ul className="room-card__amenities" aria-label={`${room.name} amenities`}>
           {room.amenities.map((amenity) => <li key={amenity}>{amenity}</li>)}
         </ul>
-        <a className="text-link" href={linkHref}>
+        <span className="text-link">
           View room <ArrowUpRight size={16} />
-        </a>
+        </span>
       </div>
-    </article>
+    </a>
   )
 }

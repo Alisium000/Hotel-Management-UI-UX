@@ -51,7 +51,7 @@ export default function Dashboard() {
           <p className="dashboard-welcome__note">A QUIET ESCAPE BY THE SEA</p>
         </section>
 
-        <section className="dashboard-rooms section-pad" aria-labelledby="dashboard-rooms-title">
+        <section className="dashboard-rooms section-pad" id="rooms" aria-labelledby="dashboard-rooms-title">
           <div className="page-container">
             <div className="dashboard-section-heading">
               <div>
@@ -62,7 +62,7 @@ export default function Dashboard() {
             </div>
             <div className="rooms-grid dashboard-rooms-grid">
               {rooms.map((room) => (
-                <RoomCard key={room.id} room={room} linkHref="/#rooms" />
+                <RoomCard key={room.id} room={room} linkHref={`/rooms/${room.id}?from=dashboard`} />
               ))}
             </div>
           </div>
