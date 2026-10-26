@@ -156,6 +156,10 @@
   .dashboard-profile__inner > span { text-align: left; }
 }
 
+@media (max-width: 1000px) {
+  .rooms-grid.dashboard-rooms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 480px) {
   .dashboard-header__inner { align-items: stretch; }
   .dashboard-header__account { align-items: flex-start; }
@@ -164,4 +168,5 @@
   .dashboard-section-heading { align-items: flex-start; flex-direction: column; }
   .dashboard-empty { min-height: 235px; padding: 27px 22px; }
   .dashboard-footer > div { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .rooms-grid.dashboard-rooms-grid { grid-template-columns: 1fr; }
 }

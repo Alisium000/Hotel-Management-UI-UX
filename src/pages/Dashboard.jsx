@@ -62,7 +62,7 @@ export default function Dashboard() {
             </div>
             <div className="rooms-grid dashboard-rooms-grid">
               {rooms.map((room) => (
-                <RoomCard key={room.name} room={room} linkHref="/#rooms" />
+                <RoomCard key={room.id} room={room} linkHref="/#rooms" />
               ))}
             </div>
           </div>

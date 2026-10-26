@@ -106,7 +106,7 @@ export default function Home() {
               <a className="text-link rooms-section__all" href="/login">Find your room <ArrowUpRight size={16} /></a>
             </div>
             <div className="rooms-grid">
-              {rooms.map((room) => <RoomCard key={room.name} room={room} />)}
+              {rooms.slice(0, 3).map((room) => <RoomCard key={room.id} room={room} />)}
             </div>
           </div>
         </section>
