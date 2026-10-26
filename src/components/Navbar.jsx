@@ -40,7 +40,7 @@ export default function Navbar() {
           {links.map((link) => (
             <a key={link.href} href={link.href} onClick={closeMenu}>{link.label}</a>
           ))}
-          <a className="button button--nav" href="#contact" onClick={closeMenu}>
+          <a className="button button--nav" href="/login" onClick={closeMenu}>
             Book a Stay <ArrowUpRight size={15} strokeWidth={1.8} />
           </a>
         </div>

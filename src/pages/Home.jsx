@@ -87,7 +87,7 @@ export default function Home() {
               Find your own kind of stillness. Thoughtful stays, island air, and a little more room to be.
             </p>
             <div className="hero__actions">
-              <a className="button button--light" href="#rooms">Explore our rooms <ArrowUpRight size={16} /></a>
+              <a className="button button--light" href="/login">Explore our rooms <ArrowUpRight size={16} /></a>
               <a className="button button--outline-light" href="#about">Discover the hotel</a>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function Home() {
                 title={<>Stay a little.<br /><em>Or stay awhile.</em></>}
                 description="Three thoughtful room types, each with its own way of making you feel at home."
               />
-              <a className="text-link rooms-section__all" href="#contact">Find your room <ArrowUpRight size={16} /></a>
+              <a className="text-link rooms-section__all" href="/login">Find your room <ArrowUpRight size={16} /></a>
             </div>
             <div className="rooms-grid">
               {rooms.map((room) => <RoomCard key={room.name} room={room} />)}
@@ -179,7 +179,7 @@ export default function Home() {
               <li><Check size={16} /> Thoughtful comforts, just where you need them</li>
               <li><Check size={16} /> Local character in every considered detail</li>
             </ul>
-            <a className="button button--dark" href="#contact">Make yourself at home <ArrowUpRight size={16} /></a>
+            <a className="button button--dark" href="/login">Make yourself at home <ArrowUpRight size={16} /></a>
             <Sparkles className="promise-section__sparkle" size={24} strokeWidth={1} aria-hidden="true" />
           </div>
         </section>
@@ -214,7 +214,7 @@ export default function Home() {
             <p className="eyebrow">WHENEVER YOU’RE READY</p>
             <h2>Let the coast<br /><em>come to you.</em></h2>
             <p>From quiet mornings to salt-air evenings, discover a stay with room for what matters.</p>
-            <a className="button button--dark" href="#rooms">
+            <a className="button button--dark" href="/login">
               Explore our rooms <ArrowUpRight size={16} />
             </a>
           </div>
