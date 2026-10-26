@@ -14,6 +14,7 @@
   --color-green: #344b40;
   --color-green-dark: #26392f;
   --color-gold: #bd9b65;
+  --ease-premium: cubic-bezier(.22, .61, .36, 1);
   --font-serif: 'Playfair Display', Georgia, serif;
   --page-width: 1240px;
 }
@@ -74,7 +75,12 @@ img { display: block; max-width: 100%; }
   font-size: 11px;
   font-weight: 600;
   letter-spacing: .045em;
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  transition:
+    background-color .28s var(--ease-premium),
+    color .28s var(--ease-premium),
+    border-color .28s var(--ease-premium),
+    box-shadow .28s var(--ease-premium),
+    transform .28s var(--ease-premium);
 }
 .button--dark { color: #fff; background: var(--color-green); }
 .button--dark:hover { background: var(--color-green-dark); }
@@ -88,9 +94,19 @@ img { display: block; max-width: 100%; }
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .025em;
-  transition: color .2s ease, border-color .2s ease;
+  transition: color .25s var(--ease-premium), border-color .25s var(--ease-premium);
 }
 .text-link:hover { color: #8b7653; border-color: #8b7653; }
+.text-link svg { transition: transform .25s var(--ease-premium); }
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(30, 43, 36, .14);
+  }
+
+  .text-link:hover svg { transform: translateX(3px); }
+}
 
 @media (max-width: 760px) {
   .page-container { width: min(100% - 40px, var(--page-width)); }
