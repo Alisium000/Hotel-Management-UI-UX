@@ -1,14 +1,51 @@
 import { useState } from 'react'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
+import { startDemoSession } from '../utils/demoSession.js'
 import './Login.css'
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function Login() {
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+  const [errorField, setErrorField] = useState('')
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    setNotice('Account sign-in is not connected on this site yet.')
+    const formData = new FormData(event.currentTarget)
+    const email = String(formData.get('email') || '').trim()
+    const password = String(formData.get('password') || '')
+
+    setError('')
+    setErrorField('')
+    setNotice('')
+
+    if (!email) {
+      setErrorField('email')
+      setError('Enter your email address to continue.')
+      return
+    }
+
+    if (!emailPattern.test(email)) {
+      setErrorField('email')
+      setError('Enter a valid email address.')
+      return
+    }
+
+    if (!password) {
+      setErrorField('password')
+      setError('Enter a password to continue.')
+      return
+    }
+
+    try {
+      startDemoSession(email)
+      window.location.assign('/dashboard')
+    } catch {
+      setErrorField('')
+      setError('This browser could not start a demo session. Please try again.')
+    }
   }
 
   return (
@@ -25,7 +62,7 @@ export default function Login() {
           <p>Your next escape starts here.</p>
         </div>
 
-        <form className="login-form" onSubmit={handleSubmit}>
+        <form className="login-form" onSubmit={handleSubmit} noValidate>
           <label className="login-form__field">
             <span>Email address</span>
             <input
@@ -34,6 +71,8 @@ export default function Login() {
               autoComplete="email"
               placeholder="you@example.com"
               required
+              aria-invalid={errorField === 'email'}
+              aria-describedby={errorField === 'email' ? 'login-feedback' : undefined}
             />
           </label>
 
@@ -46,6 +85,8 @@ export default function Login() {
                 autoComplete="current-password"
                 placeholder="Enter your password"
                 required
+                aria-invalid={errorField === 'password'}
+                aria-describedby={errorField === 'password' ? 'login-feedback' : undefined}
               />
               <button
                 className="login-form__visibility"
@@ -67,7 +108,11 @@ export default function Login() {
             <button
               className="login-form__forgot"
               type="button"
-              onClick={() => setNotice('Password recovery is not available on this site yet.')}
+              onClick={() => {
+                setError('')
+                setErrorField('')
+                setNotice('Password recovery is not available on this site yet.')
+              }}
             >
               Forgot password?
             </button>
@@ -76,7 +121,9 @@ export default function Login() {
           <button className="button button--dark login-form__submit" type="submit">
             Log in
           </button>
-          <p className="login-form__notice" role="status" aria-live="polite">{notice}</p>
+          <p id="login-feedback" className={`login-form__notice${error ? ' login-form__notice--error' : ''}`} role={error ? 'alert' : 'status'} aria-live="polite">
+            {error || notice}
+          </p>
         </form>
 
         <a className="login-card__back" href="/">

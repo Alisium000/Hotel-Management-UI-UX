@@ -1,6 +1,6 @@
 import { ArrowUpRight, Users } from 'lucide-react'
 
-export default function RoomCard({ room }) {
+export default function RoomCard({ room, linkHref = '#contact' }) {
   return (
     <article className="room-card">
       <div className="room-card__image-wrap">
@@ -16,7 +16,7 @@ export default function RoomCard({ room }) {
           <span><Users size={15} /> {room.guests} guests</span>
           <span className="room-card__bed">{room.bed}</span>
         </div>
-        <a className="text-link" href="#contact">
+        <a className="text-link" href={linkHref}>
           View room <ArrowUpRight size={16} />
         </a>
       </div>

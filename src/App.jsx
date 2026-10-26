@@ -1,8 +1,18 @@
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import { getDemoSession } from './utils/demoSession.js'
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
-  return path === '/login' ? <Login /> : <Home />
+  if (path === '/login') return <Login />
+  if (path === '/dashboard') {
+    if (!getDemoSession()) {
+      window.location.replace('/login')
+      return null
+    }
+    return <Dashboard />
+  }
+  return <Home />
 }

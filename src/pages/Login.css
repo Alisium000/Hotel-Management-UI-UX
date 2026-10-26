@@ -123,6 +123,7 @@
   font-size: 12px;
   line-height: 1.5;
 }
+.login-form__notice--error { color: #a14f43; }
 
 .login-card__back {
   display: inline-flex;
