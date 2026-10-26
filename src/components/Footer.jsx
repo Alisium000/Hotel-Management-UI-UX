@@ -11,9 +11,9 @@ export default function Footer() {
               <span className="wordmark__text">AMIHAN <span>HOUSE</span></span>
             </a>
             <p>A little closer to the things that matter. Your quiet corner by the coast.</p>
-            <div className="footer-socials" aria-label="Social media (sample links)">
-              <a href="#contact" aria-label="Instagram, sample link"><Instagram size={17} /></a>
-              <a href="#contact" aria-label="Facebook, sample link"><Facebook size={17} /></a>
+            <div className="footer-socials" aria-label="Social media">
+              <a href="#contact" aria-label="Instagram"><Instagram size={17} /></a>
+              <a href="#contact" aria-label="Facebook"><Facebook size={17} /></a>
             </div>
           </div>
           <div className="footer-column">
@@ -21,21 +21,21 @@ export default function Footer() {
             <a href="#about">Our story</a>
             <a href="#rooms">Rooms & suites</a>
             <a href="#amenities">Amenities</a>
-            <a href="#testimonials">Guest notes</a>
+            <a href="#testimonials">The Amihan feeling</a>
           </div>
           <div className="footer-column">
-            <h3>Say hello</h3>
-            <p>123 Placeholder Shoreline<br />Sample City, Philippines</p>
-            <a href="mailto:hello@example.com">hello@example.com</a>
-            <a href="tel:+630000000000">+63 (0)00 000 0000</a>
+            <h3>Find your rhythm</h3>
+            <p>Thoughtful rooms, quiet corners, and easygoing moments by the sea.</p>
+            <a href="#rooms">Explore rooms & suites</a>
+            <a href="#amenities">Discover the amenities</a>
           </div>
-          <a className="footer-cta" href="#contact">
-            Have a question?
-            <span>We’d love to hear from you <ArrowUpRight size={16} /></span>
+          <a className="footer-cta" href="#rooms">
+            Your time by the sea
+            <span>Find your kind of escape <ArrowUpRight size={16} /></span>
           </a>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Amihan House. Concept website for demonstration.</p>
+          <p>© {new Date().getFullYear()} Amihan House. All rights reserved.</p>
           <a href="#home">Back to top ↑</a>
         </div>
       </div>

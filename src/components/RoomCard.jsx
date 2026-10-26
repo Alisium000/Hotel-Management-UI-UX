@@ -10,9 +10,6 @@ export default function RoomCard({ room }) {
       <div className="room-card__body">
         <div className="room-card__title-row">
           <h3>{room.name}</h3>
-          <span className="room-card__price">
-            ₱{room.price.toLocaleString('en-PH')} <small>/ night</small>
-          </span>
         </div>
         <p className="room-card__description">{room.description}</p>
         <div className="room-card__details">

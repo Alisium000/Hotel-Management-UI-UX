@@ -6,7 +6,6 @@ import {
   Coffee,
   Dumbbell,
   Flower2,
-  MapPin,
   Quote,
   Sparkles,
   Waves,
@@ -27,7 +26,6 @@ const rooms = [
     description: 'A quietly comfortable retreat, finished in soft tones and natural textures.',
     guests: '2',
     bed: '1 king bed',
-    price: 6800,
   },
   {
     name: 'Executive Suite',
@@ -37,7 +35,6 @@ const rooms = [
     description: 'Thoughtful extra space for slow mornings, long stays, and everything between.',
     guests: '3',
     bed: '1 king + daybed',
-    price: 11200,
   },
   {
     name: 'Presidential Suite',
@@ -47,7 +44,6 @@ const rooms = [
     description: 'A generous private hideaway with room to gather, unwind, and stay awhile.',
     guests: '4',
     bed: '1 king + twin beds',
-    price: 19800,
   },
 ]
 
@@ -63,18 +59,12 @@ const amenities = [
 const testimonials = [
   {
     quote: 'The kind of place where you arrive with a full calendar and somehow remember how to slow down.',
-    name: 'Mia R.',
-    detail: 'Fictional guest · Sample stay',
   },
   {
     quote: 'Warm, considered, and never overdone. Every little detail made our weekend feel like a real pause.',
-    name: 'Andrei & Bea',
-    detail: 'Fictional guests · Sample stay',
   },
   {
     quote: 'Sunlit mornings, a beautiful room, and nowhere in particular we needed to be. Just right.',
-    name: 'Luis D.',
-    detail: 'Fictional guest · Sample stay',
   },
 ]
 
@@ -86,8 +76,8 @@ export default function Home() {
         <section className="hero" id="home" aria-labelledby="hero-title">
           <img
             className="hero__image"
-            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2200&q=90"
-            alt="A tranquil tropical hotel pool framed by palms and resort gardens"
+            src="/images/amihan-coastal-retreat.png"
+            alt="A serene infinity pool beside a minimalist stone retreat overlooking the sea at dusk"
           />
           <div className="hero__shade" />
           <div className="hero__content page-container">
@@ -104,7 +94,7 @@ export default function Home() {
           <a href="#about" className="hero__scroll" aria-label="Scroll to discover the hotel">
             <span>SCROLL TO DISCOVER</span><ArrowDown size={16} />
           </a>
-          <p className="hero__location"><MapPin size={14} /> SAMPLE COAST, PHILIPPINES</p>
+          <p className="hero__location">A QUIET ESCAPE BY THE SEA</p>
         </section>
 
         <section className="intro section-pad" id="about">
@@ -147,7 +137,6 @@ export default function Home() {
             <div className="rooms-grid">
               {rooms.map((room) => <RoomCard key={room.name} room={room} />)}
             </div>
-            <p className="sample-note">Sample room types and rates shown for demonstration purposes only.</p>
           </div>
         </section>
 
@@ -198,20 +187,18 @@ export default function Home() {
         <section className="testimonials-section section-pad" id="testimonials">
           <div className="page-container">
             <SectionHeading
-              eyebrow="KIND WORDS, IMAGINED"
+              eyebrow="THE AMIHAN FEELING"
               title={<>A feeling worth<br /><em>taking with you.</em></>}
               centered
             />
             <div className="testimonials-grid">
               {testimonials.map((item) => (
-                <figure className="testimonial" key={item.name}>
+                <figure className="testimonial" key={item.quote}>
                   <Quote size={22} strokeWidth={1.4} aria-hidden="true" />
-                  <blockquote>“{item.quote}”</blockquote>
-                  <figcaption><strong>{item.name}</strong><span>{item.detail}</span></figcaption>
+                  <blockquote>{item.quote}</blockquote>
                 </figure>
               ))}
             </div>
-            <p className="sample-note sample-note--center">These fictional testimonials are illustrative sample content, not verified guest reviews.</p>
           </div>
         </section>
 
@@ -226,16 +213,10 @@ export default function Home() {
           <div className="contact-section__panel">
             <p className="eyebrow">WHENEVER YOU’RE READY</p>
             <h2>Let the coast<br /><em>come to you.</em></h2>
-            <p>Questions about this sample stay? We’d be happy to help you picture your time here.</p>
-            <div className="contact-details">
-              <span><MapPin size={17} /> 123 Placeholder Shoreline, Sample City, Philippines</span>
-              <a href="mailto:hello@example.com">hello@example.com</a>
-              <a href="tel:+630000000000">+63 (0)00 000 0000</a>
-            </div>
-            <a className="button button--dark" href="mailto:hello@example.com?subject=Amihan%20House%20enquiry">
-              Contact us <ArrowUpRight size={16} />
+            <p>From quiet mornings to salt-air evenings, discover a stay with room for what matters.</p>
+            <a className="button button--dark" href="#rooms">
+              Explore our rooms <ArrowUpRight size={16} />
             </a>
-            <p className="contact-section__disclaimer">Demonstration contact details. No booking or reservation service is connected.</p>
           </div>
         </section>
       </main>
