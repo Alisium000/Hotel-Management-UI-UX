@@ -1,4 +1,5 @@
 const SESSION_KEY = 'amihan-demo-session'
+const ADMIN_SESSION_KEY = 'amihan-admin-demo-session'
 
 export function getDemoSession() {
   try {
@@ -18,4 +19,21 @@ export function startDemoSession(email) {
 
 export function endDemoSession() {
   window.sessionStorage.removeItem(SESSION_KEY)
+}
+
+export function getAdminDemoSession() {
+  try {
+    const session = JSON.parse(window.sessionStorage.getItem(ADMIN_SESSION_KEY))
+    return typeof session?.email === 'string' && session.role === 'admin' ? session : null
+  } catch {
+    return null
+  }
+}
+
+export function startAdminDemoSession(email) {
+  window.sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ email, role: 'admin' }))
+}
+
+export function endAdminDemoSession() {
+  window.sessionStorage.removeItem(ADMIN_SESSION_KEY)
 }

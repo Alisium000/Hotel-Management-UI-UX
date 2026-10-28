@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
-import { startDemoSession } from '../utils/demoSession.js'
+import { startAdminDemoSession, startDemoSession } from '../utils/demoSession.js'
 import './Login.css'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -64,12 +64,13 @@ export default function Login() {
       return
     }
 
-    if (selectedRole !== 'customer') {
-      setNotice('This login portal is being prepared. Please check back soon.')
-      return
-    }
-
     try {
+      if (selectedRole === 'admin') {
+        startAdminDemoSession(email)
+        window.location.assign('/admin')
+        return
+      }
+
       startDemoSession(email)
       window.location.assign('/dashboard')
     } catch {
