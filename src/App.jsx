@@ -11,7 +11,8 @@ export default function App() {
   const roomMatch = path.match(/^\/rooms\/([a-z0-9-]+)$/i)
   if (roomMatch) return <RoomDetails roomId={roomMatch[1]} />
   if (path === '/dashboard') {
-    if (!getDemoSession()) {
+    const session = getDemoSession()
+    if (!session || session.role !== 'customer') {
       window.location.replace('/login')
       return null
     }
