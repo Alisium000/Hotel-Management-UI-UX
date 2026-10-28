@@ -36,52 +36,6 @@
   line-height: 1.65;
 }
 
-.login-role-selector {
-  margin: 0 0 24px;
-  padding: 0;
-  border: 0;
-}
-.login-role-selector legend {
-  margin-bottom: 9px;
-  color: #445249;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .045em;
-  text-transform: uppercase;
-}
-.login-role-selector__options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 4px;
-  border: 1px solid #d9d9ce;
-  background: #f1efe8;
-}
-.login-role-selector__option {
-  min-height: 38px;
-  padding: 7px 8px;
-  border: 1px solid transparent;
-  color: #657066;
-  background: transparent;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    color .28s var(--ease-premium),
-    background-color .28s var(--ease-premium),
-    border-color .28s var(--ease-premium),
-    box-shadow .28s var(--ease-premium);
-}
-.login-role-selector__option:hover { color: var(--color-green-dark); background: rgba(255, 255, 255, .58); }
-.login-role-selector__option--active {
-  border-color: rgba(52, 75, 64, .12);
-  color: #fff;
-  background: var(--color-green);
-  box-shadow: 0 3px 10px rgba(37, 52, 47, .12);
-}
-.login-role-selector__option--active:hover { color: #fff; background: var(--color-green-dark); }
-
 .login-form { display: grid; gap: 21px; }
 .login-form__field { display: grid; gap: 9px; color: #445249; font-size: 12px; font-weight: 600; }
 .login-form__field > input,

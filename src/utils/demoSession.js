@@ -14,6 +14,7 @@ export function getDemoSession() {
 }
 
 export function startDemoSession(email) {
+  window.sessionStorage.removeItem(ADMIN_SESSION_KEY)
   window.sessionStorage.setItem(SESSION_KEY, JSON.stringify({ email, role: 'customer' }))
 }
 
@@ -31,6 +32,7 @@ export function getAdminDemoSession() {
 }
 
 export function startAdminDemoSession(email) {
+  window.sessionStorage.removeItem(SESSION_KEY)
   window.sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ email, role: 'admin' }))
 }
 
