@@ -7,8 +7,6 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const roles = [
   { id: 'customer', label: 'Customer' },
-  { id: 'reception', label: 'Reception' },
-  { id: 'kitchen_staff', label: 'Kitchen Staff' },
   { id: 'admin', label: 'Admin' },
 ]
 
